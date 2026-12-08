@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+v3_webapp.db
+.master_key
+.env

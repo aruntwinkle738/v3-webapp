@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: v3-strategy
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ALLOW_LIVE_TRADING
+        value: "false"
+      - key: RUN_LIVE_LOOP
+        value: "true"
+      - key: MASTER_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: v3data
+      mountPath: /var/data
+      sizeGB: 1
